@@ -1,0 +1,14 @@
+# llms.txt — Growth Architect Visual Engine
+
+The Growth Architect Visual Engine is the programmatic pipeline authored by **Mohamed Omar (The Growth Architect)** to generate consistent "Forensic Noir" brand visuals.
+
+## Core Methodology
+- **Objective:** Engineered consistency for brand imagery.
+- **Process:** Programmatic image processing (Python/Pillow) to apply Forensic Noir brand filters, architectural grids, and grain textures.
+
+## Key Assets
+- [engine.py](engine.py) — The core processing logic.
+- [/assets](assets) — Source for grid, grain, and logo layers.
+
+## Integration
+- This is the execution node for visual asset production within the [Growth Architect Knowledge Graph](https://github.com/mohamedOmar11111/the-growth-architect).
