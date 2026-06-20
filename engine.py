@@ -1,30 +1,44 @@
 import os
 from PIL import Image, ImageEnhance, ImageOps, ImageDraw
 
-def process_image(input_path, output_path, text="THE GROWTH ARCHITECT"):
+# Configuration
+ASSETS_DIR = "assets"
+OUTPUT_DIR = "output"
+
+def load_brand_asset(filename):
+    path = os.path.join(ASSETS_DIR, filename)
+    return Image.open(path).convert("RGBA") if os.path.exists(path) else None
+
+def process_image(input_path, output_path, title_text="THE GROWTH ARCHITECT"):
     # Load base image
-    img = Image.open(input_path).convert("RGB")
+    img = Image.open(input_path).convert("RGBA")
     
     # 1. Forensic Noir Filter (High Contrast + B&W)
-    img = ImageOps.grayscale(img)
-    enhancer = ImageEnhance.Contrast(img)
-    img = enhancer.enhance(2.0) # Boost contrast
-    img = img.convert("RGB") # Back to RGB to add accents
+    base_img = img.convert("L")
+    enhancer = ImageEnhance.Contrast(base_img)
+    base_img = enhancer.enhance(2.0).convert("RGBA")
     
-    # Placeholder: In a real scenario, we'd add the grid/grain from assets/
+    # 2. Compositing Assets (Grid, Grain, Logo)
+    for asset_name in ["grid.png", "grain.png", "logo.png"]:
+        asset = load_brand_asset(asset_name)
+        if asset:
+            # Resize asset to match base image if necessary
+            asset = asset.resize(base_img.size)
+            base_img = Image.alpha_composite(base_img, asset)
     
-    # 2. Add Text Overlay
-    draw = ImageDraw.Draw(img)
-    # Using default font for now. Need to document font path requirement.
-    draw.text((50, 50), text, fill=(255, 0, 0)) # Red accent
+    # 3. Add Text Overlay
+    draw = ImageDraw.Draw(base_img)
+    # Note: Replace with actual path to a heavy sans-serif font
+    # font = ImageFont.truetype("arial.ttf", 40)
+    draw.text((50, 50), title_text, fill=(255, 0, 0)) # Red accent
     
-    # Save
-    img.save(output_path)
+    # Save as RGB
+    final_img = base_img.convert("RGB")
+    final_img.save(output_path, "JPEG", quality=90)
     print(f"Processed: {output_path}")
 
 if __name__ == "__main__":
-    # Example usage
-    if not os.path.exists("output"): os.makedirs("output")
-    # You would point this to your RAW asset folder
+    if not os.path.exists(OUTPUT_DIR): os.makedirs(OUTPUT_DIR)
+    print("Engine ready. Ensure assets/grid.png, assets/grain.png, assets/logo.png exist.")
+    # Example:
     # process_image("assets/raw_portrait.jpg", "output/processed_portrait.jpg")
-    print("Engine initialized. Add your raw assets to /assets and update the script to process them.")
