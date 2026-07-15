@@ -1,15 +1,25 @@
-# Growth Architect Visual Engine
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="Growth Architect Visual Engine">
+</p>
 
+## // Value Proposition
 Programmatic pipeline for the "Forensic Noir" brand identity of **Mohamed Omar (The Growth Architect)**.
 
-## Workflow
-1.  **Input:** Place high-contrast raw images in `/assets`.
-2.  **Process:** Run `python engine.py`.
-3.  **Output:** High-contrast, grid-aligned, branded visuals in `/output`.
+<p align="center">
+  <img src="./assets/readme/header-workflow.svg" width="400" alt="Workflow">
+</p>
 
-## Brand Layer
-The engine applies:
-- High-contrast B&W processing.
-- Architectural grid overlay (requires `assets/grid.png`).
-- Film grain texture (requires `assets/grain.png`).
-- Logo placement (requires `assets/logo.png`).
+1. **Ingest**: Drop raw assets into `/assets`.
+2. **Execute**: Run `python engine.py`.
+3. **Deliver**: High-contrast, branded visuals ready for publication.
+
+<p align="center">
+  <img src="./assets/readme/workflow.svg" width="100%" alt="Pipeline Diagram">
+</p>
+
+## // Brand Layer
+The engine applies forensic-grade processing:
+* **Noir Processing**: High-contrast B&W.
+* **Structural Grid**: Architectural alignment (`assets/grid.png`).
+* **Cinematic Texture**: Film grain application (`assets/grain.png`).
+* **Identity Lock**: Automated logo placement (`assets/logo.png`).
